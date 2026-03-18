@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Discipline Tracker - 12 Months Edition</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Brand Header -->
+    <header class="brand-header">
+        <h1>Track Your Daily Task 📝</h1>
+        <p>Developed By SAHIB</p> <br>
+        <p class="quote">#Damn.. You're the last hope !</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Achievement & Streak Section -->
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>🔥 Current Streak</h3>
+                <p class="stat-value" id="currentStreak">0 days</p>
+            </div>
+            <div class="stat-card">
+                <h3>🏆 Longest Streak</h3>
+                <p class="stat-value" id="longestStreak">0 days</p>
+            </div>
+            <div class="stat-card">
+                <h3>📊 Yearly Progress</h3>
+                <p class="stat-value" id="yearlyProgress">0%</p>
+            </div>
+        </section>
+
+        <!-- Achievement Badges -->
+        <section class="badges-section" id="badgesSection">
+            <h3>🎖️ Achievement Badges</h3>
+            <div id="badgesList" class="badges-list"></div>
+        </section>
+
+        <!-- Calendar Navigation -->
+        <section class="calendar-section">
+            <div class="calendar-header">
+                <button id="prevMonth" class="btn btn-nav">← Prev</button>
+                <h2 id="currentMonth">January 2026</h2>
+                <button id="nextMonth" class="btn btn-nav">Next →</button>
+            </div>
+
+            <!-- Days Grid -->
+            <div id="calendarGrid" class="calendar-grid"></div>
+
+            <!-- Monthly Summary -->
+            <div class="monthly-summary" id="monthlySummary"></div>
+        </section>
+
+        <!-- Yearly Dashboard -->
+        <section class="yearly-dashboard">
+            <h2>📈 Yearly Result Dashboard</h2>
+            <div class="yearly-stats" id="yearlyStats"></div>
+        </section>
+
+        <!-- Warning Alert -->
+        <div id="warningAlert" class="warning-alert hidden"></div>
+    </div>
+
+    <!-- Day Task Modal -->
+    <div id="dayModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tasks for Day 1</h2>
+                <button class="modal-close" onclick="closeDayModal()">✕</button>
+            </div>
+            
+            <div class="modal-body">
+                <!-- Task Input Section -->
+                <div class="modal-task-input">
+                    <input type="text" id="modalTaskInput" placeholder="Enter task for this day..." maxlength="50">
+                    <button id="modalAddTaskBtn" class="btn btn-primary">Add Task</button>
+                </div>
+
+                <!-- Task List for This Day -->
+                <div id="modalTaskList" class="modal-task-list"></div>
+
+                <!-- Day Stats -->
+                <div class="modal-stats">
+                    <div class="modal-stat-item">
+                        <span class="modal-stat-label">Daily Score:</span>
+                        <span class="modal-stat-value" id="modalDailyScore">0%</span>
+                    </div>
+                    <div class="modal-stat-item">
+                        <span class="modal-stat-label">Completed:</span>
+                        <span class="modal-stat-value" id="modalCompleted">0/0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeDayModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
